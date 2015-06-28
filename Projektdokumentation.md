@@ -5,6 +5,19 @@ Roman Seibt, Markus Ernst, Phuong Thuy Duong Vo
 
 ### Dokumentation
 
+Diese Dokumentation gibt Einblick in das WBA2 Workshop-Projekt von Team 11.
+Zunächst erläutert Sie die Aufgabenstellung und gegebene Anforderungen an das Ergebnis.
+Es werden Ressourcen angegeben, spezifiziert und dargestellt. Weiter wird auf die Benutzung, den internen Aufbau, Einschränkungen und Funktionalität der Software eingegangen. Im Anschluss soll eine Reflexion des Erreichten und des Nicht-Erreichten in einem Fazit ausgeführt werden.
+
+### Aufgabenstellung
+
+Es soll ein Konzept für ein verteiltes System ausgearbeitet werden. Hierbei handelt es sich um ein REST-Konformen Dienstanbieter und einem Dienstnutzer. Die Aufgabe soll auf Grundlage von Node.js und erweiternden Modulen bewältigt werden. Ein Browser fungiert schließlich als Nutzungsschnittstelle. Arbeitsprozess und Arbeitsergebnisse sowie der Code des Systems sollen auf dem webbasierten Hosting-Dienst Github  bearbeitet werden.
+
+### Exposé: Serien verwalten
+
+#### Problemszenario: 
+Julia schaut in ihrer Freizeit gerne Serien. Auf Netflix hat sie vor kurzem „Breaking Bad“ und „Better Call Saul“ angesehen, während sie auf Amazon Prime kostenlos „Revenge“ schauen kann. Im Fernsehen laufen diese Serien auch, ebenso wie „How I Met Your Mother“ und „Once Upon a Time“. Im Laufe der Zeit kommen immer mehr Serien hinzu, die sie auf verschiedenen Plattformen guckt. Heute möchte sich Julia „How I Met Your Mother“ im Internet anschauen, doch sie weiß nicht mehr, welche Folgen sie schon gesehen hat und welche sie zuletzt sah. Ebenso hat sie im Internet neulich einen Trailer von einer Serie mitgekriegt, die sie gerne anfangen möchte. Doch Julia weiß nicht mehr, wie diese Serie heißt. Lösungsansatz: Mit der Möglichkeit die Namen und Episodenzahl der Serien schnell und einfach zu verwalten und dessen Status zu markieren, soll das Problem gelöst werden. Dienstanbieter Dienste: – Anlegen von Serieninformationen in einer Seriendatenbank – Suche in der Seriendatenbank – Aktualisierung von Serieninformationen Dienstnutzer Anwendungslogik: – Verwaltung einer Liste mit eigenen Serien – Statusangaben der Serien und Episoden (beendete Serie, gerade am Gucken, wird noch geguckt; welche Episode hat man schon gesehen) – Editieren der Serienliste und der Statusangaben – Anzeigen von kürzlich angesehenen Serien.
+
 #### REST-Spezifikationen (Routes)
 
 ##### Serien

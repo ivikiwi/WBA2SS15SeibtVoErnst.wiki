@@ -13,7 +13,7 @@ Es werden Ressourcen angegeben, spezifiziert und dargestellt. Weiter wird auf di
 
 Es soll ein Konzept für ein verteiltes System ausgearbeitet werden. Hierbei handelt es sich um ein REST-Konformen Dienstanbieter und einem Dienstnutzer. Die Aufgabe soll auf Grundlage von Node.js und erweiternden Modulen bewältigt werden. Ein Browser fungiert schließlich als Nutzungsschnittstelle. Arbeitsprozess und Arbeitsergebnisse sowie der Code des Systems sollen auf dem webbasierten Hosting-Dienst Github  bearbeitet werden.
 
-[Referenzarchitektur](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/Referenzarchitektur_workshop_klein.jpg)
+![Referenzarchitektur](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/Referenzarchitektur_workshop_klein.jpg)
 
 ### Exposé: Serien verwalten
 

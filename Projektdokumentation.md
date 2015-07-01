@@ -64,7 +64,9 @@ Eine einzelne Serie auf dem Server enthält folgende Informationen:
 {
 	"name": "Name der Serie",
 	"description": "Beschreibung der Serie",
-	"genre": "Eines oder mehrere Genren der Serie"
+	"genre": "Eines oder mehrere Genren der Serie",
+        "bewertung": "Durchschnittliche Gesamtbewertung der Serie",
+        "bewertungz": "Anzahl der Bewertungen"
 }
 ```
 ##### JSON Staffel
@@ -86,7 +88,7 @@ Eine angeschaute Serie wird wie folgt eingetragen:
     "seriesid": "6",
     "season": "2",
     "episode": "4",
-    "status": "watching, completed, plan-to-watch, on-hold oder dropped",
+    "status": "Schaue ich gerade, Werde ich schauen, Abgeschlossen, Pause oder Abgebrochen",
   }
 ```  
 Der Pfad zu einer angeschauten Serie: http://localhost:port/user/:userid/watched/:watchedid

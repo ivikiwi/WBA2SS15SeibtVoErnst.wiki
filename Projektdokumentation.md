@@ -52,7 +52,7 @@ Julia schaut in ihrer Freizeit gerne Serien. Auf Netflix hat sie vor kurzem „B
 | /user/:uid/watched/:id | get     | Gibt die Informationen einer bestimmten "angeschauten Serie" eines Benutzers zurück  |        text/plain            |         application/json           |
 | /user/:uid/watched/:id | put     | Aktualisiert die Informationen einer bestimmten "angeschauten Serie" eines Benutzers |       application/json             |      application/json              |
 | /user/:uid/watched/:id | delete  | Löscht eine "angeschaute Serie" eines Benutzers                                      |       application/json             |         application/json           |
-| /user/:uid/watched     | get     |                                                                                      |        text/plain            |        application/json            |
+| /user/:uid/watched     | get     | Gibt Informationen über alle geschauten/schauenden Serien eines bestimmten Benutzers und zusätzlich alle Infos zu den einzelnen Serie an                                                                                      |        text/plain            |        application/json            |
 
 #### Wichtige Notizen zur Benutzung
 

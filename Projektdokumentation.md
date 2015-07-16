@@ -124,3 +124,22 @@ Die durchschnittliche Gesamtbewertung und ein Bewertungszähler, der die Anzahl 
 
 ### Probleme und Lösungsansätze bei der Umsetzung
 1. Eine Hürde, auf die wir gestoßen sind, ist die asynchrone Bearbeitung von Prozessen. In der praktischen Anwendung war es am Anfang (als Anfänger) schwierig, festzustellen, dass die Ursache von Programmfehler asynchrone Aufrufe waren. Beim Holen der Daten aus der Datenbank oder vom Dienstgeber zum Dienstnutzer, wollten die aus der ursprünglichen Methode darauffolgenden Funktionen bereits die "geholten" Daten verarbeiten, doch diese waren noch gar nicht angekommen. Die Lösung für das Problem waren in unserem Fall ineinander verschachtelte Callback-Funktionen inklusive Zähler. Mit einem selbst angelegten Zähler haben wir geprüft, ob wirklich alle Funktionen, die die benötigten Daten aus der Datenbank geholt haben, abgelaufen sind, bevor dann die Rückgabe, bzw. Bearbeitung der Daten final in der innersten Methode erfolgte.
+
+2. Eine weitere Hürde, auf die wir stießen, war das Anzeigen von ejs-Dateien im Browser, sobald eine bestimmte Variable nicht in der Datenbank verfügbar ist. Haben wir beispielsweise eine Ressource in JSON-Form, die folgendermaßen aussieht: 
+```json
+{
+      "seriesid": "1",
+      "id": 1,
+      "season": "2",
+      "status": "schaue ich gerade",
+      "episode": "4"
+    }
+```
+
+und wir in der ejs-Datei beispielsweise den Status mithilfe von <%= status %> anzeigen wollten, tauchte das Problem auf, dass ein Laufzeitfehler aufkam, sobald in der Datenbank der Punkt "status" fehlte. Die ejs-Datei wurde also nur fehlerfrei angezeigt, sobald der Service die Daten in der Ressource auch genau in der Form bot. Da wir nur Menschen sind und beim Befüllen eines Keys technisch keine Beschränkung gegeben ist, kann es zum Fehler kommen, dass eine Ressource nicht richtig befüllt ist. Mit einer if-Abfrage konnten wir das Problem begrenzt lösen. Mit:
+<% if (typeof(unserkey) !== 'undefined') { %>
+  <span><%= key %></span>
+  <% } else { %>
+  <span>Alternative Nachricht</span>
+<% } %>
+konnten wir dem Laufzeitfehler Einhalt gebieten. Doch diese Abfrage bei jedem Key zu machen ist aufwendig und wurde nur mit Keys gemacht, die man beim Befüllen der Datenbank eher leichter vergessen kann. Keys, wie z.b. "Name", oder "Beschreibung" wurden in unserem Projekt ohne if-Abfrage aufgerufen, da wir in unserem Projekt erstmal davon ausgehen, dass wir beim Befüllen an diese Kernpunkte denken. Doch durch das Weglassen der if-Abfragen bei einigen Keys macht es unser Programm im Bereich der Fehlerbehandlung unsicher und es kann leicht abstürzen. In Sachen Fehlerbehandlung haben wir durch das Problem gemerkt, dass man sich mit diesem Thema noch intensiver beschäftigen müsste, wenn man ein robustes, lauffähiges Programm in dieser Form mit REST, Node, Express und ejs realisieren möchte. Im Rahmen dieser Veranstaltung lassen wir das Programm so, doch wenn man es zur realen Benutzung freigeben würde, wäre dies alleine deswegen nicht möglich, weil die Befüllung der Datenbank uneingeschränkt ist. Als Lösungsansatz könnte man eine Art Benutzeroberfläche einrichten und die freie Befüllung mit Programmen, wie beispielsweise Rest-Clients verbieten und die Befüllung nur in Form von Formularen mit Pflichtfeldern zulassen. Doch wir finden, dass dieses Thema noch einmal spezieller und recht umfangreich wirkt, weswegen wir weitere Lösungsansätze, als den, den wir nun eingesetzt haben, unter anderem aus Zeitgründen nicht weiter angehen.

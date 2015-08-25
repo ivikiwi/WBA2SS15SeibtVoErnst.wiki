@@ -61,8 +61,11 @@ Zur korrekten Befüllung haben wir ein Dummy-Script geschrieben, das die Redis-D
 Um dieses Dummy-Script auszuführen, benutzen wir Gulp.
 ######Anleitung:
 Man gebe in die Konsole vor der Ausführung unserer Applikation im Browser ein:
+
 **gulp db-flush**
+
 und danach
+
 **gulp db-dummy**
 
 Eine einzelne Serie auf dem Server enthält folgende Informationen:

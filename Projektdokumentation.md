@@ -57,8 +57,15 @@ Julia schaut in ihrer Freizeit gerne Serien. Auf Netflix hat sie vor kurzem „B
 #### Wichtige Notizen zur Benutzung
 
 ##### JSON Serie
-Eine einzelne Serie auf dem Server enthält folgende Informationen:
+Zur korrekten Befüllung haben wir ein Dummy-Script geschrieben, das die Redis-Datenbank flusht und dann mit Dummy-Daten befüllt.
+Um dieses Dummy-Script auszuführen, benutzen wir Gulp.
+######Anleitung:
+Man gebe in die Konsole vor der Ausführung unserer Applikation im Browser ein:
+**gulp db-flush**
+und danach
+**gulp db-dummy**
 
+Eine einzelne Serie auf dem Server enthält folgende Informationen:
 (Noch unvollständig, muss noch bearbeitet werden.)
 ```json
 {

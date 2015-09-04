@@ -121,7 +121,7 @@ Bei unserem angebotenen Service kann er sich sein eigenes Profil anlegen und in 
 
 3. Die User sollen in der Lage sein, eine Bewertung zu einer einzelnen Serie abzuspeichern.
 
-4. Anna hat alle Serien, die sie bisher angefangen hat, bereits zu Ende geschaut. Nun will sie gerne eine neue Serie anfangen, doch sie weiß nicht recht, was es alles so an Serien aktuell gibt. Auf unserem angebotenen Service kann sie nicht nur alle Serien mitsamt Beschreibung aufgelistet einsehen, sie bekommt auch eine übersichtliche Statistik, in der sie sehen kann, welche Serien in letzter Zeit am meisten geguckt und welche Serien am meisten von Usern abgebrochen wurden.
+4. Anna hat alle Serien, die sie bisher angefangen hat, bereits zu Ende geschaut. Nun will sie gerne eine neue Serie anfangen, doch sie weiß nicht recht, was es alles so an Serien aktuell gibt. Auf unserem angebotenen Service kann sie nicht nur alle Serien mitsamt Beschreibung aufgelistet einsehen, sie bekommt auch eine übersichtliche Statistik, in der sie sehen kann, welche Serien am meisten geguckt und welche Genres sie am liebsten schaut.
 
 
 
@@ -131,6 +131,18 @@ Beim Hinzufügen einer Serie von der kompletten Seriendatenbank in seine eigene 
 
 #### Zu Use-Case 3
 Die durchschnittliche Gesamtbewertung und ein Bewertungszähler, der die Anzahl aller Bewertungen zu der jeweiligen Serie beinhaltet, werden aus der Datenbank über den Dienstgeber zum Dienstnutzer geschickt. Der Dienstnutzer nimmt die Einzelbewertung des Users zu der jeweiligen Serie auf und berechnet dann in einem Durchschnittsalgorithmus die neue Gesamtbewertung. Zusätzlich wird der Bewertungszähler um 1 erhöht. Dieser wird gemeinsam mit der neuen Gesamtbewertung wieder zum Service geschickt und dort in die Datenbank gespeichert. Bewerten kann der User nur, wenn er die Serie in seine persönliche Liste hinzugefügt hat und sie noch nicht bewertet hat. Jeder User kann also nur 1x bewerten.
+
+#### Zu Use-Case 4
+##### Unsere Statistik-Algorithmen
+Um die beliebtesten Serien zu ermitteln, verwenden wir die Rechnung des Bayesian Ratings.
+
+![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/bayesian_rating.jpg)
+
+Diese Rechnung haben wir dazu benutzt, um die beliebtesten Serien zu berechnen. Dabei haben wir für die Variable m (minimale Anzahl der Votes, um überhaupt gelistet zu werden) auf den Wert 3 gesetzt aus Demonstrationsgründen.
+
+Bis auf die Variable C, die wir innerhalb der Callback-Funktion unserer Get-Methode mittels Funktion berechnet haben, konnten die anderen Werte aus der Datenbank geholt werden.
+
+![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/mostpopular_code.png)
 
 ### Probleme und Lösungsansätze bei der Umsetzung
 1. Eine Hürde, auf die wir gestoßen sind, ist die asynchrone Bearbeitung von Prozessen. In der praktischen Anwendung war es am Anfang (als Anfänger) schwierig, festzustellen, dass die Ursache von Programmfehler asynchrone Aufrufe waren. Beim Holen der Daten aus der Datenbank oder vom Dienstgeber zum Dienstnutzer, wollten die aus der ursprünglichen Methode darauffolgenden Funktionen bereits die "geholten" Daten verarbeiten, doch diese waren noch gar nicht angekommen. Die Lösung für das Problem waren in unserem Fall ineinander verschachtelte Callback-Funktionen inklusive Zähler. Mit einem selbst angelegten Zähler haben wir geprüft, ob wirklich alle Funktionen, die die benötigten Daten aus der Datenbank geholt haben, abgelaufen sind, bevor dann die Rückgabe, bzw. Bearbeitung der Daten final in der innersten Methode erfolgte.

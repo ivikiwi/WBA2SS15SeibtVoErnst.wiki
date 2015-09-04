@@ -134,6 +134,7 @@ Die durchschnittliche Gesamtbewertung und ein Bewertungszähler, der die Anzahl 
 
 #### Zu Use-Case 4
 ##### Unsere Statistik-Algorithmen
+**1. Die beliebtesten Serien**
 Um die beliebtesten Serien zu ermitteln, verwenden wir die Rechnung des Bayesian Ratings.
 
 ![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/bayesian_rating.jpg)
@@ -143,6 +144,12 @@ Diese Rechnung haben wir dazu benutzt, um die beliebtesten Serien zu berechnen. 
 Bis auf die Variable C, die wir innerhalb der Callback-Funktion unserer Get-Methode mittels Funktion berechnet haben, konnten die anderen Werte aus der Datenbank geholt werden.
 
 ![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/mostpopular_code.png)
+
+**2. User-Statistiken**
+Die User-Statistiken ließen sich mittels Zähler berechnen. Aus unserer Dienstgeber-Datenbank haben wir die relevanten Daten per Get-Request auf unseren Dienstnutzer geholt und von dort aus in Prozent umgerechnet oder die gesuchten Werte zusammengezählt und wiederum als neues JSON-Objekt an den Browser übergeben, der die verarbeiteten Daten auf der Seite "User-Profil" anzeigt.
+
+Um die Diagramme anzuzeigen, haben wir Chart.js mittels Node-Modul bower eingebunden.
+![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/screenshot_userprofil.png)
 
 ### Probleme und Lösungsansätze bei der Umsetzung
 1. Eine Hürde, auf die wir gestoßen sind, ist die asynchrone Bearbeitung von Prozessen. In der praktischen Anwendung war es am Anfang (als Anfänger) schwierig, festzustellen, dass die Ursache von Programmfehler asynchrone Aufrufe waren. Beim Holen der Daten aus der Datenbank oder vom Dienstgeber zum Dienstnutzer, wollten die aus der ursprünglichen Methode darauffolgenden Funktionen bereits die "geholten" Daten verarbeiten, doch diese waren noch gar nicht angekommen. Die Lösung für das Problem waren in unserem Fall ineinander verschachtelte Callback-Funktionen inklusive Zähler. Mit einem selbst angelegten Zähler haben wir geprüft, ob wirklich alle Funktionen, die die benötigten Daten aus der Datenbank geholt haben, abgelaufen sind, bevor dann die Rückgabe, bzw. Bearbeitung der Daten final in der innersten Methode erfolgte.

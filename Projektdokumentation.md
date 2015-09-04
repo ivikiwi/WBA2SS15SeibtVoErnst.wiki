@@ -134,7 +134,7 @@ Die durchschnittliche Gesamtbewertung und ein Bewertungszähler, der die Anzahl 
 
 #### Zu Use-Case 4
 ##### Unsere Statistik-Algorithmen
-**1. Die beliebtesten Serien**
+######1. Die beliebtesten Serien
 Um die beliebtesten Serien zu ermitteln, verwenden wir die Rechnung des Bayesian Ratings.
 
 ![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/bayesian_rating.jpg)
@@ -145,7 +145,7 @@ Bis auf die Variable C, die wir innerhalb der Callback-Funktion unserer Get-Meth
 
 ![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/mostpopular_code.png)
 
-**2. User-Statistiken**
+######2. User-Statistiken
 Die User-Statistiken ließen sich mittels Zähler berechnen. Aus unserer Dienstgeber-Datenbank haben wir die relevanten Daten per Get-Request auf unseren Dienstnutzer geholt und von dort aus in Prozent umgerechnet oder die gesuchten Werte zusammengezählt und wiederum als neues JSON-Objekt an den Browser übergeben, der die verarbeiteten Daten auf der Seite "User-Profil" anzeigt.
 
 Um die Diagramme anzuzeigen, haben wir Chart.js mittels Node-Modul bower eingebunden.

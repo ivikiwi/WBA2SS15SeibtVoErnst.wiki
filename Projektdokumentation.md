@@ -140,7 +140,7 @@ Um die beliebtesten Serien zu ermitteln, verwenden wir die Rechnung des Bayesian
 ![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/bayesian_rating.jpg)
 
 ```bayesian-rating
-**Bayesian-Rating = ( v * R + m * C ) / ( v + m )**
+##Bayesian-Rating = ( v * R + m * C ) / ( v + m )
 
 R = durchschnittliche Bewertung des einzelnen Elements (eine Serie)
 v = Anzahl der Bewertungen eines Elements (einer Serie)

@@ -202,7 +202,12 @@ Die Präsentationslogik wird in diesem Arbeitsergebnis über JavaScript und Embe
 
 #####Suchfunktion
 
+#####Suchfunktion
 
+Wir gehen davon aus, dass das System möglicherweiße viel und häufig genutzt wird. Das bringt einige weitere Fragen mit sich. Auf der einen Seite muss man sich über Performance und Datenhaltung Gedanken machen. Auf der anderen Seite auch wie mit vielen Daten umgegangen wird. Dies betrifft auch Ergebnisse von Abfragen wie eine Suche, die viele Treffer mit sich bringt. Wir haben uns hier für eine Sortierung nach Popularität entschieden. Das wird durch unseren Bewertungsalgorithmus realisiert, den wir im Vorfeld bereits erläutert haben.
+Das folgende Schaubild zeigt die Funktion unserer Suche:
+
+![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/Suchalgorithmus.jpg)
 
 
 ### Unvollständiges, Probleme und Lösungsansätze bei der Umsetzung

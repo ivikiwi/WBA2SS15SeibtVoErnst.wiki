@@ -200,6 +200,10 @@ Wir haben uns hierfür entschieden, da es uns einerseits besser ermöglicht hat 
 Die Präsentationslogik wird in diesem Arbeitsergebnis über JavaScript und Embedded JavaScript realisiert.
 Über den Port spricht der Browser als Schnittstelle die Ressource des Dienstnutzers auf Basis von JavaScript an. Dieses wiederrum läd über "fs-readfile" die Embedded JavaScript und stellt sie im Browser dar.
 
+Wir haben uns auf der Index-Seite für einen Teaser-Banner über die ganze Fensterbreite entschieden. Die Menu-Bar hängt fest am oberen Rand und der Inhalt ist auf drei Spalten aufgeteilt - Einführungstext, Die beliebtesten Serien und Angeschaute Serien der letzten 7 Tage. Die Serienlisten werden ebenfalls in Boxen auf der vollen Bildschirmbreite untereinander dargestellt. Der Menüpunkt Mein Profil zeigt 2 Boxen - Zweispaltig - mit unseren Statistiken.
+Falls der Status einer Serie unter dem "Bearbeiten"-Button zu "Abgeschlossen" geändert wird, verschwinden die weiteren Optionen wie zum Beispiel "Staffel".
+Zusätzlich muss die Suchfunktion auch mit Enter und Mausklick bestätigt werden können.
+
 #####Suchfunktion
 
 Wir gehen davon aus, dass das System möglicherweiße viel und häufig genutzt wird. Das bringt einige weitere Fragen mit sich. Auf der einen Seite muss man sich über Performance und Datenhaltung Gedanken machen. Auf der anderen Seite auch wie mit vielen Daten umgegangen wird. Dies betrifft auch Ergebnisse von Abfragen wie eine Suche, die viele Treffer mit sich bringt. Wir haben uns hier für eine Sortierung nach Popularität entschieden. Das wird durch unseren Bewertungsalgorithmus realisiert, den wir im Vorfeld bereits erläutert haben.

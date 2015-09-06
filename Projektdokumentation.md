@@ -176,6 +176,12 @@ Die User-Statistiken ließen sich mittels Zähler berechnen. Aus unserer Dienstg
 Um die Diagramme anzuzeigen, haben wir Chart.js mittels Node-Modul bower eingebunden.
 ![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/screenshot_userprofil.png)
 
+######2. Allgemeine-Statistiken
+Um die Daten aller User zu einer Statistik zusammenzutragen, haben wir das Ein- und Auslesen einer externen JSON-Datei auf dem Dienstnutzer-Server verwendet. Beim Hinzufügen oder Bearbeiten einer Serie wird mit einem PUT der aktuelle Status mitgesendet. Auf dem Dienstnutzer-Server haben wir diese Daten in die JSON-Datei gepushed und haben somit einen Zähler auf dem Dienstnutzer-Server. 
+Diese Daten konnten wir dazu nutzen, um eine Status-Statistik aller User zu erstellen und insbesondere, wie oft die Serie in den letzten 7 Tagen mit "Schaue ich gerade" markiert wurde.
+
+Die Markierungen der letzten 7 Tage konnten mittels **Timestamps realisieren.**
+
 ###Dienstnutzer
 
 Auf der Dienstnutzer Seite gehen wir davon aus, dass die Nutzer des Systems bereits eingeloggt sind. Das spiegelt sich auch in den gegebenen Ressourcen wieder.
@@ -223,4 +229,3 @@ und wir in der EJS-Datei beispielsweise den Status mithilfe von <%= status %> an
 konnten wir dem Laufzeitfehler Einhalt gebieten. Doch diese Abfrage bei jedem Key zu machen ist aufwendig und wurde nur mit Keys gemacht, die man beim Befüllen der Datenbank eher leichter vergessen kann. Keys, wie z.b. "Name", oder "Beschreibung" wurden in unserem Projekt ohne if-Abfrage aufgerufen, da wir in unserem Projekt erstmal davon ausgehen, dass wir beim Befüllen an diese Kernpunkte denken. Doch durch das Weglassen der if-Abfragen bei einigen Keys macht es unser Programm im Bereich der Fehlerbehandlung unsicher und es kann leicht abstürzen. In Sachen Fehlerbehandlung haben wir durch das Problem gemerkt, dass man sich mit diesem Thema noch intensiver beschäftigen müsste, wenn man ein robustes, lauffähiges Programm in dieser Form mit REST, Node, Express und EJS realisieren möchte. Im Rahmen dieser Veranstaltung lassen wir das Programm so, doch wenn man es zur realen Benutzung freigeben würde, wäre dies alleine deswegen nicht möglich, weil die Befüllung der Datenbank uneingeschränkt ist. Als Lösungsansatz könnte man eine Art Benutzeroberfläche einrichten und die freie Befüllung mit Programmen, wie beispielsweise Rest-Clients verbieten und die Befüllung nur in Form von Formularen mit Pflichtfeldern zulassen. Doch wir finden, dass dieses Thema noch einmal spezieller und recht umfangreich wirkt, weswegen wir weitere Lösungsansätze, als den, den wir nun eingesetzt haben, unter anderem aus Zeitgründen nicht weiter angehen.
 
 Ein weiterer Lösungsansatz, war das flushen der Redis-DB und das Befüllen von Dummy-Daten via Script, um eine korrekte Befüllung bei Demonstrationen zu gewährleisten. Umgesetzt haben wir dies in dem Modul Gulp, mit dem wir einfache Befehle in die Konsole eingeben können und diese Befehle dann bestimmte JS-Befehle ausführen.
-

@@ -299,7 +299,10 @@ Wir wussten bereits im Vorfeld, dass nicht alles umsetzbar sein wird. Deshalb mu
 Deshalb haben wir uns bewusst dafür entschieden davon auszugehen, dass ein User eingeloggt sein muss um mit dem System interagieren zu können. 
 Dies imitieren wir indem man den Pfad direkt anwählt: http://localhost:3001/user/:id/index
 
-4. Ein großer Irrweg befand sich bei anfänglichen Definitionen aller Ressourcen unseres Dienstgebers. Da das gesamte Team noch komplett unerfahren mit REST war, war uns anfangs nicht bewusst, wie der Dienstnutzer später auf die Daten zugreifen würde. Aus diesem Grund haben wir Ressourcen definiert, die beispielweise einzelne Attribute einer Ressource, wie z.B. Username, aufrufen sollte. Doch diese Ressourcen haben wir später nicht mehr gebraucht. Erst beim Realisieren des Dienstnutzers haben wir den Aufbau, Sinn und Zweck der Ressourcen auf dem Dienstgeber besser verstanden.
+
+4. 
+
+Ein großer Irrweg befand sich bei anfänglichen Definitionen aller Ressourcen unseres Dienstgebers. Da das gesamte Team noch komplett unerfahren mit REST war, war uns anfangs nicht bewusst, wie der Dienstnutzer später auf die Daten zugreifen würde. Aus diesem Grund haben wir Ressourcen definiert, die beispielweise einzelne Attribute einer Ressource, wie z.B. Username, aufrufen sollte. Doch diese Ressourcen haben wir später nicht mehr gebraucht. Erst beim Realisieren des Dienstnutzers haben wir den Aufbau, Sinn und Zweck der Ressourcen auf dem Dienstgeber besser verstanden.
 
 ###Fazit
 

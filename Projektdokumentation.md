@@ -9,15 +9,22 @@ Diese Dokumentation gibt Einblick in das WBA2 Workshop-Projekt von Team 11.
 Zunächst erläutert Sie die Aufgabenstellung und gegebene Anforderungen an das Ergebnis.
 Es werden Ressourcen angegeben, spezifiziert und dargestellt. Weiter wird auf die Benutzung, den internen Aufbau, Einschränkungen und Funktionalität der Software eingegangen. Im Anschluss soll eine Reflexion des Erreichten und des Nicht-Erreichten in einem Fazit ausgeführt werden.
 
+
 ### Aufgabenstellung
 
 Es soll ein Konzept für ein verteiltes System ausgearbeitet werden. Hierbei handelt es sich um ein REST-Konformen Dienstanbieter und einem Dienstnutzer. Die Aufgabe soll auf Grundlage von Node.js und erweiternden Modulen bewältigt werden. Ein Browser fungiert schließlich als Nutzungsschnittstelle. Arbeitsprozess und Arbeitsergebnisse sowie der Code des Systems sollen auf dem webbasierten Hosting-Dienst Github  bearbeitet werden.
 
 ![Referenzarchitektur](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/Referenzarchitektur_workshop_klein.jpg)
-### Exposé: Serien verwalten
 
+
+### Exposé: Serien verwalten
 #### Problemszenario: 
-Julia schaut in ihrer Freizeit gerne Serien. Auf Netflix hat sie vor kurzem „Breaking Bad“ und „Better Call Saul“ angesehen, während sie auf Amazon Prime kostenlos „Revenge“ schauen kann. Im Fernsehen laufen diese Serien auch, ebenso wie „How I Met Your Mother“ und „Once Upon a Time“. Im Laufe der Zeit kommen immer mehr Serien hinzu, die sie auf verschiedenen Plattformen guckt. Heute möchte sich Julia „How I Met Your Mother“ im Internet anschauen, doch sie weiß nicht mehr, welche Folgen sie schon gesehen hat und welche sie zuletzt sah. Ebenso hat sie im Internet neulich einen Trailer von einer Serie mitgekriegt, die sie gerne anfangen möchte. Doch Julia weiß nicht mehr, wie diese Serie heißt. Lösungsansatz: Mit der Möglichkeit die Namen und Episodenzahl der Serien schnell und einfach zu verwalten und dessen Status zu markieren, soll das Problem gelöst werden. Dienstanbieter Dienste: – Anlegen von Serieninformationen in einer Seriendatenbank – Suche in der Seriendatenbank – Aktualisierung von Serieninformationen Dienstnutzer Anwendungslogik: – Verwaltung einer Liste mit eigenen Serien – Statusangaben der Serien und Episoden (beendete Serie, gerade am Gucken, wird noch geguckt; welche Episode hat man schon gesehen) – Editieren der Serienliste und der Statusangaben – Anzeigen von kürzlich angesehenen Serien.
+
+Julia schaut in ihrer Freizeit gerne Serien. Auf Netflix hat sie vor kurzem „Breaking Bad“ und „Better Call Saul“ angesehen, während sie auf Amazon Prime kostenlos „Revenge“ schauen kann. Im Fernsehen laufen diese Serien auch, ebenso wie „How I Met Your Mother“ und „Once Upon a Time“. Im Laufe der Zeit kommen immer mehr Serien hinzu, die sie auf verschiedenen Plattformen schaut. Heute möchte sich Julia „How I Met Your Mother“ im Internet anschauen, doch sie weiß nicht mehr, welche Folgen sie schon gesehen hat und welche sie zuletzt sah. Ebenso hat sie im Internet neulich einen Trailer von einer Serie mitgekriegt, die sie gerne anfangen möchte. Doch Julia weiß nicht mehr, wie diese Serie heißt. 
+#####Lösungsansatz: Mit der Möglichkeit die Namen und Episodenzahl der Serien schnell und einfach zu verwalten und dessen Status zu markieren, soll das Problem gelöst werden. 
+Dienstanbieter Dienste: – Anlegen von Serieninformationen in einer Seriendatenbank – Suche in der Seriendatenbank – Aktualisierung von Serieninformationen 
+Dienstnutzer Anwendungslogik: – Verwaltung einer Liste mit eigenen Serien – Statusangaben der Serien und Episoden (beendete Serie, gerade am schauen, wird noch geguckt; welche Episode hat man schon gesehen) – Editieren der Serienliste und der Statusangaben – Anzeigen von Statistiken über Bewertungen.
+
 
 ###Use-Cases
 
@@ -70,9 +77,12 @@ Bei unserem angebotenen Service kann er sich sein eigenes Profil anlegen und in 
 #### Wichtige Notizen zur Benutzung
 
 ##### JSON Serie
+
 Zur korrekten und einheitlichen Befüllung der Datenbank haben wir ein Dummy-Script mit Hilfe des Tools Gulp geschrieben, das die Redis-Datenbank flusht und dann mit Dummy-Daten befüllt.
-Die Benutzung wird wie 
+Das Gulp-Skript wird wie folgt benutzt.
+
 ######Anleitung:
+
 Man gebe in die Konsole vor der Ausführung unserer Applikation im Browser ein:
 
 **gulp db-flush** um die Datenbank zu leeren
@@ -94,6 +104,7 @@ Eine einzelne Serie auf dem Server enthält folgende Informationen:
 }
 ```
 ##### JSON Staffel
+
 Die Anzahl von Staffeln einer Serie wird wie folgt eingetragen:
 ```json
 {
@@ -106,6 +117,7 @@ Wie viele Staffeln eine Serie hat, könnte man anhand der Einträge mit dem key 
 
 
 ##### JSON watched Serie
+
 Eine angeschaute Serie wird wie folgt eingetragen:
 ```json
 {
@@ -118,6 +130,7 @@ Eine angeschaute Serie wird wie folgt eingetragen:
 Der Pfad zu einer angeschauten Serie: http://localhost:port/user/:userid/watched/:watchedid
 
 ##### JSON User
+
 Ein User enthält folgende Informationen:
 
 (noch nicht vollständig)
@@ -129,14 +142,17 @@ Ein User enthält folgende Informationen:
 
 ###Anwendungslogik
 #### Zu Use-Case 1 und 2
+
 Beim Hinzufügen einer Serie von der kompletten Seriendatenbank in seine eigene persönliche Watchliste, muss der Dienstnutzer beachten, welcher Status ausgewählt wurde. Wird der Status "Schaue ich gerade" angewählt, muss es dem Nutzer möglich sein, die Staffel- und Episodenzahl anzugeben. Dabei werden Staffel- und Episodendaten vom Service geholt. Je nach Staffelzahl, muss die korrekte maximale Episodenanzahl angezeigt werden. Gibt der User eine höhere Zahl in das Feld an, als die verfügbare Episodenzahl, sollte ein Benachrichtigung ausgegeben werden, dass das nicht möglich ist. Gleichzeitig sollte es nicht möglich sein, auf "Abspeichern" zu klicken, wenn die Felder nicht korrekt gefüllt worden sind. In der eigenen persönlichen Watchliste soll der User einfach mit einem Klick auf ein Plus-Zeichen die Episodenzahl hochzählen können. Wenn die maximale Episodenzahl einer Staffel erreicht ist und der User trotzdem auf das Pluszeichen klickt, sollte die nächste Staffelzahl angezeigt werden und die Episodenzahl springt wieder auf 1. Sollte die Staffel bereits beendet sein und der User klickt bei der letzten Episodenzahl auf das Plus-Zeichen, soll der Status automatisch auf "Abgeschlossen" springen. Markiert der User beim Abspeichern der Liste die Serie als "Abgeschlossen", sollen die Felder für die Eingabe der Staffel- und Episodenanzahl verschwinden und in der Datenbank auf dem Service soll die maximale Episoden-, sowie Staffelanzahl in die Watchedlist des jeweiligen Users eingespeichert werden.
 
 #### Zu Use-Case 3
+
 Die durchschnittliche Gesamtbewertung und ein Bewertungszähler, der die Anzahl aller Bewertungen zu der jeweiligen Serie beinhaltet, werden aus der Datenbank über den Dienstgeber zum Dienstnutzer geschickt. Der Dienstnutzer nimmt die Einzelbewertung des Users zu der jeweiligen Serie auf und berechnet dann in einem Durchschnittsalgorithmus die neue Gesamtbewertung. Zusätzlich wird der Bewertungszähler um 1 erhöht. Dieser wird gemeinsam mit der neuen Gesamtbewertung wieder zum Service geschickt und dort in die Datenbank gespeichert. Bewerten kann der User nur, wenn er die Serie in seine persönliche Liste hinzugefügt hat und sie noch nicht bewertet hat. Jeder User kann also nur 1x bewerten.
 
 #### Zu Use-Case 4
 ##### Unsere Statistik-Algorithmen
 ######1. Die beliebtesten Serien
+
 Um die beliebtesten Serien zu ermitteln, verwenden wir die Rechnung des Bayesian Ratings.
 
 ![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/bayesian_rating.jpg)
@@ -157,12 +173,19 @@ Bis auf die Variable C, die wir innerhalb der Callback-Funktion unserer Get-Meth
 ![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/mostpopular_code.png)
 
 ######2. User-Statistiken
+
 Die User-Statistiken ließen sich mittels Zähler berechnen. Aus unserer Dienstgeber-Datenbank haben wir die relevanten Daten per Get-Request auf unseren Dienstnutzer geholt und von dort aus in Prozent umgerechnet oder die gesuchten Werte zusammengezählt und wiederum als neues JSON-Objekt an den Browser übergeben, der die verarbeiteten Daten auf der Seite "User-Profil" anzeigt.
 
 Um die Diagramme anzuzeigen, haben wir Chart.js mittels Node-Modul bower eingebunden.
 ![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/screenshot_userprofil.png)
 
 ###Dienstnutzer
+
+####Präsentationslogik
+
+Die Präsentationslogik wird in diesem Arbeitsergebnis über JavaScript und Embedded JavaScript realisiert.
+Über den Port spricht der Browser als Schnittstelle die Ressource des Dienstnutzers auf Basis von JavaScript an. Dieses wiederrum läd über "fs-readfile" die Embedded JavaScript und stellt sie im Browser dar.
+
 
 
 ### Probleme und Lösungsansätze bei der Umsetzung

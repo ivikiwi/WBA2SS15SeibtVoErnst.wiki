@@ -132,11 +132,10 @@ Der Pfad zu einer angeschauten Serie: http://localhost:port/user/:userid/watched
 
 Ein User enthält folgende Informationen:
 
-(noch nicht vollständig)
 ```json
 {
-	"id":"1",
-        "name": "username"
+"id":"1",
+"name": "username"
 }
 ```
 

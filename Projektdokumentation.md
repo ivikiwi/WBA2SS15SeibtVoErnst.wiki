@@ -19,6 +19,19 @@ Es soll ein Konzept für ein verteiltes System ausgearbeitet werden. Hierbei han
 #### Problemszenario: 
 Julia schaut in ihrer Freizeit gerne Serien. Auf Netflix hat sie vor kurzem „Breaking Bad“ und „Better Call Saul“ angesehen, während sie auf Amazon Prime kostenlos „Revenge“ schauen kann. Im Fernsehen laufen diese Serien auch, ebenso wie „How I Met Your Mother“ und „Once Upon a Time“. Im Laufe der Zeit kommen immer mehr Serien hinzu, die sie auf verschiedenen Plattformen guckt. Heute möchte sich Julia „How I Met Your Mother“ im Internet anschauen, doch sie weiß nicht mehr, welche Folgen sie schon gesehen hat und welche sie zuletzt sah. Ebenso hat sie im Internet neulich einen Trailer von einer Serie mitgekriegt, die sie gerne anfangen möchte. Doch Julia weiß nicht mehr, wie diese Serie heißt. Lösungsansatz: Mit der Möglichkeit die Namen und Episodenzahl der Serien schnell und einfach zu verwalten und dessen Status zu markieren, soll das Problem gelöst werden. Dienstanbieter Dienste: – Anlegen von Serieninformationen in einer Seriendatenbank – Suche in der Seriendatenbank – Aktualisierung von Serieninformationen Dienstnutzer Anwendungslogik: – Verwaltung einer Liste mit eigenen Serien – Statusangaben der Serien und Episoden (beendete Serie, gerade am Gucken, wird noch geguckt; welche Episode hat man schon gesehen) – Editieren der Serienliste und der Statusangaben – Anzeigen von kürzlich angesehenen Serien.
 
+###Use-Cases
+
+1. Karl-Heinz schaut in seiner Freizeit, neben dem Job, gerne die eine oder andere Serie. Da sich Karl-Heinz mit verschiedenen Arbeitskollegen über Serien austauscht, schaut er häufig mehrere Serien an einem Tag. Einige seiner Arbeitskollegen lachen manchmal über ihn, weil er dabei häufig durcheinander kommt, und teilweise sogar die spannenden Staffelfinale verpasst, nur weil er dachte, er hätte sie schon gesehen. 
+Bei unserem angebotenen Service kann er sich sein eigenes Profil anlegen und in seiner persönlichen Serienliste markieren, welche Serie er gerade schaut. Karl-Heinz gibt in der Suchleiste die Serie Game of Thrones an und findet eine Beschreibung der Serie mit Bild. Er fügt die Serie in seine persönliche Liste ein und gibt nun an, bei welcher Folge und bei welcher Staffel er aktuell ist. Nach Wochen und Monaten kann er in seine Liste schauen und sehen bei welcher Episode er bei der Serie ist und kann von dort aus weiterschauen.
+
+2. Michael hat von seinen Freunden Serien empfohlen bekommen. Diese will Michael sich gerne anschauen, aber er hat momentan keine Zeit dazu. Nach ein paar Wochen hat er längst vergessen, wie die Serien, die er sich noch anschauen wollten, überhaupt hießen.  Hier kann er nun markieren, ob er die Serie entweder schon komplett gesehen hat, sie gerade schaut, sie noch schauen will, gerade eine Pause einlegt, oder die Serie abgebrochen hat. Michael wählt den Status aus: "will ich noch schauen". Eine andere Serie, die er gerade angefangen hat, markiert er mit "schaue ich gerade". So hat Michael eine anschauliche Übersicht und kann so mehrere Serien anschauen, ohne durcheinander zu kommen.
+
+3. Die User sollen in der Lage sein, eine Bewertung zu einer einzelnen Serie abzuspeichern.
+
+4. Anna hat alle Serien, die sie bisher angefangen hat, bereits zu Ende geschaut. Nun will sie gerne eine neue Serie anfangen, doch sie weiß nicht recht, was es alles so an Serien aktuell gibt. Auf unserem angebotenen Service kann sie nicht nur alle Serien mitsamt Beschreibung aufgelistet einsehen, sie bekommt auch eine übersichtliche Statistik, in der sie sehen kann, welche Serien am meisten geguckt und welche Genres sie am liebsten schaut.
+
+
+###Dienstservice
 #### REST-Spezifikationen (Routes)
 
 ##### Serien
@@ -113,18 +126,6 @@ Ein User enthält folgende Informationen:
 	"name": "username"
 }
 ```
-###Use-Cases
-
-1. Karl-Heinz schaut in seiner Freizeit, neben dem Job, gerne die eine oder andere Serie. Da sich Karl-Heinz mit verschiedenen Arbeitskollegen über Serien austauscht, schaut er häufig mehrere Serien an einem Tag. Einige seiner Arbeitskollegen lachen manchmal über ihn, weil er dabei häufig durcheinander kommt, und teilweise sogar die spannenden Staffelfinale verpasst, nur weil er dachte, er hätte sie schon gesehen. 
-Bei unserem angebotenen Service kann er sich sein eigenes Profil anlegen und in seiner persönlichen Serienliste markieren, welche Serie er gerade schaut. Karl-Heinz gibt in der Suchleiste die Serie Game of Thrones an und findet eine Beschreibung der Serie mit Bild. Er fügt die Serie in seine persönliche Liste ein und gibt nun an, bei welcher Folge und bei welcher Staffel er aktuell ist. Nach Wochen und Monaten kann er in seine Liste schauen und sehen bei welcher Episode er bei der Serie ist und kann von dort aus weiterschauen.
-
-2. Michael hat von seinen Freunden Serien empfohlen bekommen. Diese will Michael sich gerne anschauen, aber er hat momentan keine Zeit dazu. Nach ein paar Wochen hat er längst vergessen, wie die Serien, die er sich noch anschauen wollten, überhaupt hießen.  Hier kann er nun markieren, ob er die Serie entweder schon komplett gesehen hat, sie gerade schaut, sie noch schauen will, gerade eine Pause einlegt, oder die Serie abgebrochen hat. Michael wählt den Status aus: "will ich noch schauen". Eine andere Serie, die er gerade angefangen hat, markiert er mit "schaue ich gerade". So hat Michael eine anschauliche Übersicht und kann so mehrere Serien anschauen, ohne durcheinander zu kommen.
-
-3. Die User sollen in der Lage sein, eine Bewertung zu einer einzelnen Serie abzuspeichern.
-
-4. Anna hat alle Serien, die sie bisher angefangen hat, bereits zu Ende geschaut. Nun will sie gerne eine neue Serie anfangen, doch sie weiß nicht recht, was es alles so an Serien aktuell gibt. Auf unserem angebotenen Service kann sie nicht nur alle Serien mitsamt Beschreibung aufgelistet einsehen, sie bekommt auch eine übersichtliche Statistik, in der sie sehen kann, welche Serien am meisten geguckt und welche Genres sie am liebsten schaut.
-
-
 
 ###Anwendungslogik
 #### Zu Use-Case 1 und 2
@@ -160,6 +161,9 @@ Die User-Statistiken ließen sich mittels Zähler berechnen. Aus unserer Dienstg
 
 Um die Diagramme anzuzeigen, haben wir Chart.js mittels Node-Modul bower eingebunden.
 ![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/screenshot_userprofil.png)
+
+###Dienstnutzer
+
 
 ### Probleme und Lösungsansätze bei der Umsetzung
 1. Eine Hürde, auf die wir gestoßen sind, ist die asynchrone Bearbeitung von Prozessen. In der praktischen Anwendung war es am Anfang (als Anfänger) schwierig, festzustellen, dass die Ursache von Programmfehler asynchrone Aufrufe waren. Beim Holen der Daten aus der Datenbank oder vom Dienstgeber zum Dienstnutzer, wollten die aus der ursprünglichen Methode darauffolgenden Funktionen bereits die "geholten" Daten verarbeiten, doch diese waren noch gar nicht angekommen. Die Lösung für das Problem waren in unserem Fall ineinander verschachtelte Callback-Funktionen inklusive Zähler. Mit einem selbst angelegten Zähler haben wir geprüft, ob wirklich alle Funktionen, die die benötigten Daten aus der Datenbank geholt haben, abgelaufen sind, bevor dann die Rückgabe, bzw. Bearbeitung der Daten final in der innersten Methode erfolgte.

@@ -195,6 +195,13 @@ Die Markierungen der letzten 7 Tage konnten mittels **Timestamps realisieren.**
 
 Mit date.now() konnten wir die Zeit in Millisekunden vom 01.01.1970 00:00:00 UTC bis zum jetzigen Zeitpunkt ermitteln. Dann haben wir einen Timestamp erzeugt, der genau 7 Tage vor dem jetzigen Datum zurückliegt, erstellt, in dem wir ((date.now() in Millisekunden) - (7 Tage in Millisekunden)) gerechnet haben. Dann haben wir geguckt, ob die Timestamps, die beim Hinzufügen/Bearbeiten der Serie versehen wurden, größer sind und haben diese Serien dann in ein JSON-Objekt gefügt, dessen Informationen wir für die gewünschte Statistik benutzen konnten.
 
+#####Suchfunktion
+
+Wir gehen davon aus, dass das System möglicherweiße viel und häufig genutzt wird. Das bringt einige weitere Fragen mit sich. Auf der einen Seite muss man sich über Performance und Datenhaltung Gedanken machen. Auf der anderen Seite auch wie mit vielen Daten umgegangen wird. Dies betrifft auch Ergebnisse von Abfragen wie eine Suche, die viele Treffer mit sich bringt. Wir haben uns hier für eine Sortierung nach Popularität entschieden. Das wird durch unseren Bewertungsalgorithmus realisiert, den wir im Vorfeld bereits erläutert haben.
+Das folgende Schaubild zeigt die Funktion unserer Suche:
+
+![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/Suchalgorithmus.jpg)
+
 ####Präsentationslogik
 
 Die Präsentationslogik wird in diesem Arbeitsergebnis über JavaScript und Embedded JavaScript realisiert.
@@ -258,16 +265,6 @@ springt der Status der Serie sofort auf "Abgeschlossen". Dies wird ebenfalls aut
 ###### Userprofil
 Im Userprofil findet der User noch drei (mit Chart.js dargestellten) Statistiken. Grafisch dargestellt werden die auf dem Dienstnutzer berechneten selbst geschauten Genres und Status-Statistiken in Prozent, bzw. als reine Zahlen.
 ![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/screenshots/screen16.png)
-
-
-
-#####Suchfunktion
-
-Wir gehen davon aus, dass das System möglicherweiße viel und häufig genutzt wird. Das bringt einige weitere Fragen mit sich. Auf der einen Seite muss man sich über Performance und Datenhaltung Gedanken machen. Auf der anderen Seite auch wie mit vielen Daten umgegangen wird. Dies betrifft auch Ergebnisse von Abfragen wie eine Suche, die viele Treffer mit sich bringt. Wir haben uns hier für eine Sortierung nach Popularität entschieden. Das wird durch unseren Bewertungsalgorithmus realisiert, den wir im Vorfeld bereits erläutert haben.
-Das folgende Schaubild zeigt die Funktion unserer Suche:
-
-![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/Suchalgorithmus.jpg)
-
 
 ### Unvollständiges, Probleme und Lösungsansätze bei der Umsetzung
 1. Eine Hürde, auf die wir gestoßen sind, ist die asynchrone Bearbeitung von Prozessen. In der praktischen Anwendung war es am Anfang (als Anfänger) schwierig, festzustellen, dass die Ursache von Programmfehler asynchrone Aufrufe waren. Beim Holen der Daten aus der Datenbank oder vom Dienstgeber zum Dienstnutzer, wollten die aus der ursprünglichen Methode darauffolgenden Funktionen bereits die "geholten" Daten verarbeiten, doch diese waren noch gar nicht angekommen. Die Lösung für das Problem waren in unserem Fall ineinander verschachtelte Callback-Funktionen inklusive Zähler. Mit einem selbst angelegten Zähler haben wir geprüft, ob wirklich alle Funktionen, die die benötigten Daten aus der Datenbank geholt haben, abgelaufen sind, bevor dann die Rückgabe, bzw. Bearbeitung der Daten final in der innersten Methode erfolgte.

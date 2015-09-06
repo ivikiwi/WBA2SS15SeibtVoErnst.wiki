@@ -235,5 +235,9 @@ konnten wir dem Laufzeitfehler Einhalt gebieten. Doch diese Abfrage bei jedem Ke
 
 Ein weiterer Lösungsansatz, war das flushen der Redis-DB und das Befüllen von Dummy-Daten via Script, um eine korrekte Befüllung bei Demonstrationen zu gewährleisten. Umgesetzt haben wir dies in dem Modul Gulp, mit dem wir einfache Befehle in die Konsole eingeben können und diese Befehle dann bestimmte JS-Befehle ausführen.
 
+Die Login-Funktionalität ist ein teil unseres Systems, welches wir Aufgrund von Zeitmangel nicht umsetzen konnten.
+Wir wussten bereits im Vorfeld, dass nicht alles umsetzbar sein wird. Deshalb mussten wir abwägen, welche Funktion unser System zeigen muss, welche unser System auszeichnen und Kern unserer Arbeit sein soll.
+Deshalb haben wir uns bewusst dafür entschieden davon auszugehen, dass ein User eingeloggt sein muss um mit dem System interagieren zu können. 
+Dies imitieren wir indem man den Pfad direkt anwählt: http://localhost:3001/user/:id/index
 
 ![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/Arbeitsmatrix.jpg)

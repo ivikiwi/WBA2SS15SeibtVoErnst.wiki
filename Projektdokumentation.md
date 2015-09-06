@@ -240,4 +240,8 @@ Wir wussten bereits im Vorfeld, dass nicht alles umsetzbar sein wird. Deshalb mu
 Deshalb haben wir uns bewusst dafür entschieden davon auszugehen, dass ein User eingeloggt sein muss um mit dem System interagieren zu können. 
 Dies imitieren wir indem man den Pfad direkt anwählt: http://localhost:3001/user/:id/index
 
+###Fazit
+
+Die Projektarbeit in dem Modul Web-basierte Anwendungen hat uns sehr gut die Technologien moderner Anwendungen aufgezeigt. In der Eigenarbeit des Projektes haben wir weitere Tools und zusätzliche Module neben Node.js kennengelernt, die uns sehr geholfen haben Hürden zu meistern und die Materie besser zu verstehen. Hierzu gehört zum Beispiel Gulp. Zu Beginn fiel es uns schwer den Hintergrund, die Technologie und das System zu verstehen. Hierbei hat es uns sehr geholfen schrittweise vorzugehen. Zunächst war es unsere Aufgabe Über Use-Cases mögliche Ressourcen festzulegen und diese auch in Form der REST-Architektur auszuarbeiten. Nachdem wir diese Ressourcen komplett in unserem Dienstservice realisiert haben, hatten wir auch auf der Seite des Dienstnutzers Verständnisprobleme. In der weiteren Ausarbeitung unserer Funktionalitäten der Anwendung bekamen wir nach und nach das endgültige Verständnis der Arbeit. Die Zusammenhänge des Dienstnutzers und Dienstservice hat uns im Gesamtbild sehr dabei geholfen. In der Endphase konnten wir uns dann vollkommen auf die Kernfunktionen konzentrieren. 
+
 ![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/Arbeitsmatrix.jpg)

@@ -140,10 +140,15 @@ Um die beliebtesten Serien zu ermitteln, verwenden wir die Rechnung des Bayesian
 ![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/bayesian_rating.jpg)
 
 ```bayesian-rating
-Bayesian-Rating = ( v * R + m * C ) / ( v + m )
+**Bayesian-Rating = ( v * R + m * C ) / ( v + m )**
+
+R = durchschnittliche Bewertung des einzelnen Elements (eine Serie)
+v = Anzahl der Bewertungen eines Elements (einer Serie)
+m = minimale Anzahl Bewertungen um gelistet zu werden (eigens gesetzter Wert)
+C = durchschnittliche Bewertung aller Elemente (aller Serien) 
 ```
 
-Diese Rechnung haben wir dazu benutzt, um die beliebtesten Serien zu berechnen. Dabei haben wir für die Variable m (minimale Anzahl der Votes, um überhaupt gelistet zu werden) auf den Wert 3 gesetzt aus Demonstrationsgründen.
+Diese Rechnung haben wir dazu benutzt, um die beliebtesten Serien zu berechnen. Dabei haben wir für die Variable m (minimale Anzahl der Votes, um überhaupt gelistet zu werden) aus Demonstrationsgründen auf den Wert 3 gesetzt .
 
 Bis auf die Variable C, die wir innerhalb der Callback-Funktion unserer Get-Methode mittels Funktion berechnet haben, konnten die anderen Werte aus der Datenbank geholt werden.
 

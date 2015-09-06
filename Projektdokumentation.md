@@ -91,14 +91,14 @@ und danach
 **gulp db-dummy** um die Datenbank mithilfe des Gulp-skripts zu füllen
 
 Eine einzelne Serie auf dem Server enthält folgende Informationen:
-(Noch unvollständig, muss noch bearbeitet werden.)
 ```json
 {
-	"name": "Name der Serie",
-	"description": "Beschreibung der Serie",
-	"genre": "Eines oder mehrere Genren der Serie",
-        "bewertung": "Durchschnittliche Gesamtbewertung der Serie",
-        "bewertungz": "Anzahl der Bewertungen"
+      "bewertungssumme": 5,
+      "id": "6",
+      "bewertung": 5,
+      "description": "Junger Drogendealer mit fotografischem Gedächtnis wird Anwalt",
+      "genre": "Anwaltserie",
+      "bewertungsanzahl": 1,
 }
 ```
 ##### JSON Staffel
@@ -119,6 +119,7 @@ Wie viele Staffeln eine Serie hat, könnte man anhand der Einträge mit dem key 
 Eine angeschaute Serie wird wie folgt eingetragen:
 ```json
 {
+    "id": "1",
     "seriesid": "6",
     "season": "2",
     "episode": "4",
@@ -134,7 +135,8 @@ Ein User enthält folgende Informationen:
 (noch nicht vollständig)
 ```json
 {
-	"name": "username"
+	"id":"1",
+        "name": "username"
 }
 ```
 

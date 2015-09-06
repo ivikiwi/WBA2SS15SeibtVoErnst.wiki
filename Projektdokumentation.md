@@ -204,6 +204,20 @@ Wir haben uns auf der Index-Seite für einen Teaser-Banner über die ganze Fenst
 Falls der Status einer Serie unter dem "Bearbeiten"-Button zu "Abgeschlossen" geändert wird, verschwinden die weiteren Optionen wie zum Beispiel "Staffel".
 Zusätzlich muss die Suchfunktion auch mit Enter und Mausklick bestätigt werden können.
 
+###### Startseite
+Auf unserer Startseite haben wir zuerst einen Slider eingebaut, damit dem Nutzer klar ist, um welches Thema es sich bei der Anwendung handelt. 
+![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/screenshots/screen1.png)
+
+Darunter befinden sich die ersten "allgemeinen" Statistiken.
+Die Statistik der beliebtesten Serien wurde, wie in der Dokumentation an anderer Stelle noch näher eingegangen wird, mit dem Bayesian Rating berechnet. Die Statistik der Angeschauten Serien der letzten 7 Tage wurde mittels Timestamps berechnet.
+![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/screenshots/screen2.png)
+
+Die Status-Statistik aller User insgesamt befindet sich direkt darunter auf der Startseite. Dort kann der User lesen, wie Serien insgesamt geschaut wurden, abgebrochen oder abgeschlossen, oder aber wie viele Serien, die User vor haben, zu schauen. Dies wurde mittels Counter, der in einer externen JSON-Datei auf dem Dienstnutzer angelegt wurde, realisiert.
+![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/screenshots/screen3.png)
+
+Insgesamt wurde für die Statistiken das Node-Modul Chart.js verwendet.
+
+
 #####Suchfunktion
 
 Wir gehen davon aus, dass das System möglicherweiße viel und häufig genutzt wird. Das bringt einige weitere Fragen mit sich. Auf der einen Seite muss man sich über Performance und Datenhaltung Gedanken machen. Auf der anderen Seite auch wie mit vielen Daten umgegangen wird. Dies betrifft auch Ergebnisse von Abfragen wie eine Suche, die viele Treffer mit sich bringt. Wir haben uns hier für eine Sortierung nach Popularität entschieden. Das wird durch unseren Bewertungsalgorithmus realisiert, den wir im Vorfeld bereits erläutert haben.

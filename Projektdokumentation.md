@@ -308,4 +308,31 @@ Insgesamt lässt sich sagen, dass das Modul unser Interesse an Web-Anwendungen w
 Wir hatten insgesamt zu wenig Erfahrung, um unseren Code professionell zusammenzufassen und kurz zu gestalten.
 Alles in allem war unsere Zusammenarbeit sehr gut, sehr förderlich für die ganze Gruppe und das Ergebnis unseres Projekts.
 
-![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/Arbeitsmatrix.jpg)
+#####Arbeitsmatrix
+
+#####Problemstellung Ideenfindung
+Phuong Thuy Duong: 33; Markus: 33, Roman: 33
+
+#####Dienstgeber Server
+Phuong Thuy Duong: 33, Markus: 33, Roman: 33
+
+#####Dienstnutzer Server
+Phuong Thuy Duong: 33, Markus 33, Roman: 33
+
+#####Frontend
+Phuong Thuy Duong: 33, Markus 33, Roman: 33
+
+#####Bugs fixen
+Phuong Thuy Duong: 33, Markus: 33, Roman: 33
+
+#####Inhalte, wie Texte, Bilder usw aufbereiten
+Phuong Thuy Duong: 33, Markus: 33, Roman: 33
+
+#####Datenbankbefüllung
+Phuong Thuy Duong: 33, Markus: 33, Roman: 33
+
+#####Testing
+Phuong Thuy Duong: 33, Markus: 33, Roman: 33
+
+#####Dokumentation
+Phuong Thuy Duong: 33, Markus: 33, Roman: 33

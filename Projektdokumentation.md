@@ -333,3 +333,6 @@ Phuong Thuy Duong: 33, Markus: 33, Roman: 33
 
 #####Dokumentation
 Phuong Thuy Duong: 33, Markus: 33, Roman: 33
+
+#####Insgesamt
+Phuong Thuy Duong: 33, Markus: 33, Roman: 33

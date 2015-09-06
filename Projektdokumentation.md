@@ -236,6 +236,28 @@ Wählt der User keine Staffel aus, oder gibt er eine unzulässige Episodenzahl a
 Die Auswahlfelder für Staffel und Episode erscheinen nur, wenn der User den Status "Schaue ich gerade" gewählt hat. 
 ![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/screenshots/screen9.png)
 
+###### Meine Serienliste
+Die persönliche Serienliste ist in vier verschiedenen Bereichen sortiert: Schaue ich gerade, Abgeschlossen, Werde ich schauen und Abgebrochen. Dort sieht der User in einer übersichtlichen Liste seine hinzugefügten Serien.
+![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/screenshots/screen10.png)
+
+Klickt der User auf das Pluszeichen erhöht sich automatisch die Episodenanzahl um 1 und speichert sich auch automatisch auf der Dienstgeber-Datenbank.
+![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/screenshots/screen11.png)
+
+Erreicht man die letzte Episode einer Staffel und klickt danach auf Plus...
+![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/screenshots/screen12.png)
+
+... erhöht sich die Staffelzahl und man springt zur ersten Episode der nächsten Staffel. Dies wird ebenfalls automatisch in der Dienstgeber-Datenbank gespeichert.
+![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/screenshots/screen13.png)
+
+Erreicht man die letzte Episode einer Staffel und klickt trotzdem auf das Plus-Zeichen...
+![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/screenshots/screen14.png)
+
+springt der Status der Serie sofort auf "Abgeschlossen". Dies wird ebenfalls automatisch in der Dienstgeber-Datenbank gespeichert.
+![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/screenshots/screen15.png)
+
+###### Userprofil
+Im Userprofil findet der User noch drei (mit Chart.js dargestellten) Statistiken. Grafisch dargestellt werden die auf dem Dienstnutzer berechneten selbst geschauten Genres und Status-Statistiken in Prozent, bzw. als reine Zahlen.
+![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/screenshots/screen16.png)
 
 
 

@@ -182,6 +182,8 @@ Diese Daten konnten wir dazu nutzen, um eine Status-Statistik aller User zu erst
 
 Die Markierungen der letzten 7 Tage konnten mittels **Timestamps realisieren.**
 
+Mit date.now() konnten wir die Zeit in Millisekunden vom 01.01.1970 00:00:00 UTC bis zum jetzigen Zeitpunkt ermitteln. Dann haben wir einen Timestamp erzeugt, der genau 7 Tage vor dem jetzigen Datum zurückliegt, erstellt, in dem wir ((date.now() in Millisekunden) - (7 Tage in Millisekunden)) gerechnet haben. Dann haben wir geguckt, ob die Timestamps, die beim Hinzufügen/Bearbeiten der Serie versehen wurden, größer sind und haben diese Serien dann in ein JSON-Objekt gefügt, dessen Informationen wir für die gewünschte Statistik benutzen konnten.
+
 ###Dienstnutzer
 
 Auf der Dienstnutzer Seite gehen wir davon aus, dass die Nutzer des Systems bereits eingeloggt sind. Das spiegelt sich auch in den gegebenen Ressourcen wieder.

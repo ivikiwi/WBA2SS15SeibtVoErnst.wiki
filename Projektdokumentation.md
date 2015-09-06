@@ -268,7 +268,7 @@ springt der Status der Serie sofort auf "Abgeschlossen". Dies wird ebenfalls aut
 Im Userprofil findet der User noch drei (mit Chart.js dargestellten) Statistiken. Grafisch dargestellt werden die auf dem Dienstnutzer berechneten selbst geschauten Genres und Status-Statistiken in Prozent, bzw. als reine Zahlen.
 ![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/screenshots/screen16.png)
 
-### Unvollständiges, Probleme und Lösungsansätze bei der Umsetzung
+### Unvollständiges, Irrwege, Probleme oder Lösungsansätze bei der Umsetzung
 1. Eine Hürde, auf die wir gestoßen sind, ist die asynchrone Bearbeitung von Prozessen. In der praktischen Anwendung war es am Anfang (als Anfänger) schwierig, festzustellen, dass die Ursache von Programmfehler asynchrone Aufrufe waren. Beim Holen der Daten aus der Datenbank oder vom Dienstgeber zum Dienstnutzer, wollten die aus der ursprünglichen Methode darauffolgenden Funktionen bereits die "geholten" Daten verarbeiten, doch diese waren noch gar nicht angekommen. Die Lösung für das Problem waren in unserem Fall ineinander verschachtelte Callback-Funktionen inklusive Zähler. Mit einem selbst angelegten Zähler haben wir geprüft, ob wirklich alle Funktionen, die die benötigten Daten aus der Datenbank geholt haben, abgelaufen sind, bevor dann die Rückgabe, bzw. Bearbeitung der Daten final in der innersten Methode erfolgte.
 
 2. Das Anzeigen von zwei oder mehreren verschiedenen Ressourcen (bzw. zwei oder drei verschiedenen Keys der Redis-Datenbank) in einer EJS-Datei erwies sich für uns zunächst noch als Problem. Wir haben uns sehr lange damit aufgehalten, weil wir nicht sofort darauf gekommen sind, dass wir die zwei Ressourcen ja auf dem Dienstnutzer gleichzeitig requesten können. Deshalb haben wir am Anfang noch zwei Datenbank-Gets auf dem Dienstserver gemacht und eine unserer Ressourcen umgeändert. Natürlich ist dies keine schöne und hundertprozentig REST-konforme Lösung. Deshalb haben wir uns weiter damit beschäftigt und konnten letztendlich zwei Ressourcen unseres Dienstgebers innerhalb einer Get-Methode auf unserem Dienstnutzer aufrufen und in einer EJS-Datei anzeigen lassen. Das Problem, das wir damit hatten, war wieder die Asynchronität der Http-Requests, die wir diesmal mit einem Counter gelöst haben (ohne Verschachtelung).
@@ -299,6 +299,8 @@ Die Login-Funktionalität ist ein teil unseres Systems, welches wir Aufgrund von
 Wir wussten bereits im Vorfeld, dass nicht alles umsetzbar sein wird. Deshalb mussten wir abwägen, welche Funktion unser System zeigen muss, welche unser System auszeichnen und Kern unserer Arbeit sein soll.
 Deshalb haben wir uns bewusst dafür entschieden davon auszugehen, dass ein User eingeloggt sein muss um mit dem System interagieren zu können. 
 Dies imitieren wir indem man den Pfad direkt anwählt: http://localhost:3001/user/:id/index
+
+4. Ein großer Irrweg befand sich bei anfänglichen Definitionen aller Ressourcen unseres Dienstgebers. Da das gesamte Team noch komplett unerfahren mit REST war, war uns anfangs nicht bewusst, wie der Dienstnutzer später auf die Daten zugreifen würde. Aus diesem Grund haben wir Ressourcen definiert, die beispielweise einzelne Attribute einer Ressource, wie z.B. Username, aufrufen sollte. Doch diese Ressourcen haben wir später nicht mehr gebraucht. Erst beim Realisieren des Dienstnutzers haben wir den Aufbau, Sinn und Zweck der Ressourcen auf dem Dienstgeber besser verstanden.
 
 ###Fazit
 

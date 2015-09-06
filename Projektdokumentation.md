@@ -57,16 +57,17 @@ Julia schaut in ihrer Freizeit gerne Serien. Auf Netflix hat sie vor kurzem „B
 #### Wichtige Notizen zur Benutzung
 
 ##### JSON Serie
-Zur korrekten Befüllung haben wir ein Dummy-Script geschrieben, das die Redis-Datenbank flusht und dann mit Dummy-Daten befüllt.
-Um dieses Dummy-Script auszuführen, benutzen wir Gulp.
+Zur korrekten und einheitlichen Befüllung der Datenbank haben wir ein Dummy-Script mit Hilfe des Tools Gulp geschrieben, das die Redis-Datenbank flusht und dann mit Dummy-Daten befüllt.
+Die Benutzung wird wie 
 ######Anleitung:
 Man gebe in die Konsole vor der Ausführung unserer Applikation im Browser ein:
 
-**gulp db-flush**
+**gulp db-flush** um die Datenbank zu leeren
+
 
 und danach
 
-**gulp db-dummy**
+**gulp db-dummy** um die Datenbank mithilfe des Gulp-skripts zu füllen
 
 Eine einzelne Serie auf dem Server enthält folgende Informationen:
 (Noch unvollständig, muss noch bearbeitet werden.)
@@ -140,7 +141,7 @@ Um die beliebtesten Serien zu ermitteln, verwenden wir die Rechnung des Bayesian
 ![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/bayesian_rating.jpg)
 
 ```bayesian-rating
-**Bayesian-Rating = ( v * R + m * C ) / ( v + m )**
+Bayesian-Rating = ( v * R + m * C ) / ( v + m )
 
 R = durchschnittliche Bewertung des einzelnen Elements (eine Serie)
 v = Anzahl der Bewertungen eines Elements (einer Serie)

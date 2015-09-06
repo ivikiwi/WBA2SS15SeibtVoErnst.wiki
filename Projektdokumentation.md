@@ -217,6 +217,27 @@ Die Status-Statistik aller User insgesamt befindet sich direkt darunter auf der 
 
 Insgesamt wurde für die Statistiken das Node-Modul Chart.js verwendet.
 
+###### Alle Serien
+Auf der Seite "Alle Serien" befindet sich eine Liste aller in der Datenbank angelegten Serien. Dort kann der User nach bestimmten Serien suchen oder einfach stöbern.
+![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/screenshots/screen4.png)
+
+Um eine Serie zu suchen, kann der User auch das Suchfeld rechts oben neben der Navigation benutzen. Groß- und Kleinschreibung ist unrelevant, ebenso entfernt unser Suchalgorithmus bei der Suche alle Leerzeichen.
+![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/screenshots/screen5.png)
+
+Klickt der User auf das Cover oder den Titel der Serie, gelangt er in die Serien-Detail-Ansicht. Dort hat der User die Möglichkeit, die Serie zu bewerten, hinzuzufügen, oder zu bearbeiten. Bewertet werden kann die Serie allerdings nur, wenn der User die Serie zu seiner persönlichen Liste hinzugefügt hat. Dies stellt sicher, dass User keine Serien bewerten, die sie noch gar nicht geguckt haben. Zudem kann jeder User nur genau 1 x bewerten.
+![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/screenshots/screen6.png)
+
+Beim Hinzufügen oder Bearbeiten der Serie, erscheint ein kleines Bootstrap-Modal. Damit kann der User eine Serie mit mehreren Optionen in seine eigene Liste hinzufügen, ohne dass die Seite neu laden muss. 
+![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/screenshots/screen7.png)
+
+Wählt der User keine Staffel aus, oder gibt er eine unzulässige Episodenzahl an (größer als die maximale Episodenzahl einer Staffel, eine negative Zahl oder Buchstaben/Sonderzeichen), erscheint eine Meldung.
+![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/screenshots/screen8.png)
+
+Die Auswahlfelder für Staffel und Episode erscheinen nur, wenn der User den Status "Schaue ich gerade" gewählt hat. 
+![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/screenshots/screen9.png)
+
+
+
 
 #####Suchfunktion
 

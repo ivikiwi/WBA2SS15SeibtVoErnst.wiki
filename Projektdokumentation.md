@@ -138,6 +138,17 @@ Ein User enthält folgende Informationen:
 }
 ```
 
+###Dienstnutzer
+
+Auf der Dienstnutzer Seite gehen wir davon aus, dass die Nutzer des Systems bereits eingeloggt sind. Das spiegelt sich auch in den gegebenen Ressourcen wieder.
+Jede Ressource bezieht sich auf das eigene Profil http://localhost:3001/user/1/
+Wie zum Beispiel 
+http://localhost:3001/user/1/index
+http://localhost:3001/user/1/allseries
+http://localhost:3001/user/1/watched
+
+Wir haben uns hierfür entschieden, da es uns einerseits besser ermöglicht hat eine Person zu den zugehörigen Serien, mit der sie interagieren will zuzuordnen. Andererseits gibt es einem System im Web auch einen erhöhten Grad an Sicherheit und Relevanz, da durch unerwünschte User/Bots eine Gefahr gegenüber dem System an sich und zum Beispiel einer richtigen Bewertung sein kann.
+
 #### Zu Use-Case 1 und 2
 
 Beim Hinzufügen einer Serie von der kompletten Seriendatenbank in seine eigene persönliche Watchliste, muss der Dienstnutzer beachten, welcher Status ausgewählt wurde. Wird der Status "Schaue ich gerade" angewählt, muss es dem Nutzer möglich sein, die Staffel- und Episodenzahl anzugeben. Dabei werden Staffel- und Episodendaten vom Service geholt. Je nach Staffelzahl, muss die korrekte maximale Episodenanzahl angezeigt werden. Gibt der User eine höhere Zahl in das Feld an, als die verfügbare Episodenzahl, sollte ein Benachrichtigung ausgegeben werden, dass das nicht möglich ist. Gleichzeitig sollte es nicht möglich sein, auf "Abspeichern" zu klicken, wenn die Felder nicht korrekt gefüllt worden sind. In der eigenen persönlichen Watchliste soll der User einfach mit einem Klick auf ein Plus-Zeichen die Episodenzahl hochzählen können. Wenn die maximale Episodenzahl einer Staffel erreicht ist und der User trotzdem auf das Pluszeichen klickt, sollte die nächste Staffelzahl angezeigt werden und die Episodenzahl springt wieder auf 1. Sollte die Staffel bereits beendet sein und der User klickt bei der letzten Episodenzahl auf das Plus-Zeichen, soll der Status automatisch auf "Abgeschlossen" springen. Markiert der User beim Abspeichern der Liste die Serie als "Abgeschlossen", sollen die Felder für die Eingabe der Staffel- und Episodenanzahl verschwinden und in der Datenbank auf dem Service soll die maximale Episoden-, sowie Staffelanzahl in die Watchedlist des jeweiligen Users eingespeichert werden.
@@ -183,17 +194,6 @@ Diese Daten konnten wir dazu nutzen, um eine Status-Statistik aller User zu erst
 Die Markierungen der letzten 7 Tage konnten mittels **Timestamps realisieren.**
 
 Mit date.now() konnten wir die Zeit in Millisekunden vom 01.01.1970 00:00:00 UTC bis zum jetzigen Zeitpunkt ermitteln. Dann haben wir einen Timestamp erzeugt, der genau 7 Tage vor dem jetzigen Datum zurückliegt, erstellt, in dem wir ((date.now() in Millisekunden) - (7 Tage in Millisekunden)) gerechnet haben. Dann haben wir geguckt, ob die Timestamps, die beim Hinzufügen/Bearbeiten der Serie versehen wurden, größer sind und haben diese Serien dann in ein JSON-Objekt gefügt, dessen Informationen wir für die gewünschte Statistik benutzen konnten.
-
-###Dienstnutzer
-
-Auf der Dienstnutzer Seite gehen wir davon aus, dass die Nutzer des Systems bereits eingeloggt sind. Das spiegelt sich auch in den gegebenen Ressourcen wieder.
-Jede Ressource bezieht sich auf das eigene Profil http://localhost:3001/user/1/
-Wie zum Beispiel 
-http://localhost:3001/user/1/index
-http://localhost:3001/user/1/allseries
-http://localhost:3001/user/1/watched
-
-Wir haben uns hierfür entschieden, da es uns einerseits besser ermöglicht hat eine Person zu den zugehörigen Serien, mit der sie interagieren will zuzuordnen. Andererseits gibt es einem System im Web auch einen erhöhten Grad an Sicherheit und Relevanz, da durch unerwünschte User/Bots eine Gefahr gegenüber dem System an sich und zum Beispiel einer richtigen Bewertung sein kann.
 
 ####Präsentationslogik
 

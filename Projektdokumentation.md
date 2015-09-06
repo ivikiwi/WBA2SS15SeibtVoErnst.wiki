@@ -235,6 +235,5 @@ konnten wir dem Laufzeitfehler Einhalt gebieten. Doch diese Abfrage bei jedem Ke
 
 Ein weiterer Lösungsansatz, war das flushen der Redis-DB und das Befüllen von Dummy-Daten via Script, um eine korrekte Befüllung bei Demonstrationen zu gewährleisten. Umgesetzt haben wir dies in dem Modul Gulp, mit dem wir einfache Befehle in die Konsole eingeben können und diese Befehle dann bestimmte JS-Befehle ausführen.
 
-#####Arbeitsmatrix
 
 ![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/Arbeitsmatrix.jpg)

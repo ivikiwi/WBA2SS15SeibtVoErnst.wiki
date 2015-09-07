@@ -198,7 +198,7 @@ Mit date.now() konnten wir die Zeit in Millisekunden vom 01.01.1970 00:00:00 UTC
 
 #####Suchfunktion
 
-Wir gehen davon aus, dass das System möglicherweiße viel und häufig genutzt wird. Das bringt einige weitere Fragen mit sich. Auf der einen Seite muss man sich über Performance und Datenhaltung Gedanken machen. Auf der anderen Seite auch wie mit vielen Daten umgegangen wird. Dies betrifft auch Ergebnisse von Abfragen wie eine Suche, die viele Treffer mit sich bringt. Wir haben uns hier für eine Sortierung nach Popularität entschieden. Das wird durch unseren Bewertungsalgorithmus realisiert, den wir im Vorfeld bereits erläutert haben.
+Wir gehen davon aus, dass das System möglicherweiße viel und häufig genutzt wird. Das bringt einige weitere Fragen mit sich. Auf der einen Seite muss man sich über Performance und Datenhaltung Gedanken machen. Auf der anderen Seite auch wie mit vielen Daten umgegangen wird. Dies betrifft auch Ergebnisse von Abfragen wie eine Suche, die viele Treffer mit sich bringt. Bei der Anfrage von Suchbegriffen haben wir keinen PUT oder POST verwendet. Wir haben lediglich GET benutzt und dabei den Suchbegriff in die URL gepackt, sodass wir mittels req.params den Suchbegriff in den GET-Request implementieren konnten.
 Das folgende Schaubild zeigt die Funktion unserer Suche:
 
 ![](https://github.com/ivikiwi/WBA2SS15SeibtVoErnst/blob/master/Suchalgorithmus.jpg)

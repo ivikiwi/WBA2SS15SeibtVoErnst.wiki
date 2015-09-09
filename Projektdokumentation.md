@@ -148,7 +148,7 @@ http://localhost:3001/user/1/index
 http://localhost:3001/user/1/allseries
 http://localhost:3001/user/1/watched
 
-Wir haben uns hierfür entschieden, da es uns einerseits besser ermöglicht hat eine Person zu den zugehörigen Serien, mit der sie interagieren will zuzuordnen. Andererseits gibt es einem System im Web auch einen erhöhten Grad an Sicherheit und Relevanz, da durch unerwünschte User/Bots eine Gefahr gegenüber dem System an sich und zum Beispiel einer richtigen Bewertung sein kann.
+Wir haben uns hierfür entschieden, da es uns einerseits besser ermöglicht hat eine Person zu den zugehörigen Serien, mit der sie interagieren will zuzuordnen. Andererseits gibt es einem System im Web auch einen niedrigen Grad an Sicherheit und Relevanz, da durch unerwünschte User/Bots eine Gefahr gegenüber dem System an sich und zum Beispiel einer richtigen Bewertung sein kann. Ein ausgefeiltes, sicheres Login/Registrierungssystem erscheint uns für diese Veranstaltung allerdings zu komplex und wurde aus Zeitgründen nicht angegangen.
 
 #### Zu Use-Case 1 und 2
 
